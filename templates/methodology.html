@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Methodology — ENV-04{% endblock %}
+{% block content %}
+<div style="padding:20px;">
+    <h1 style="color:#2c5f8a; margin-bottom:25px;">📋 Methodology</h1>
+    <div style="background:white; padding:25px; border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,0.1);">
+        <h3>1. Dataset Source</h3>
+        <p>Kaggle — Water Quality and Potability Dataset. Key variables: pH, TDS (Solids), Sulfate, Hardness.</p><br>
+        <h3>2. Unique Filter</h3>
+        <p>Split into two comparison groups:<br>• Low Sulfate: &lt; 300 mg/L (less buffered)<br>• High Sulfate: ≥ 300 mg/L (more buffered)</p><br>
+        <h3>3. Pipeline Steps</h3>
+        <p>Load → Clean → Filter → Compute Statistics → Generate Charts → Render in Dashboard</p><br>
+        <h3>4. Cleaning Rules</h3>
+        <p>Remove rows with missing key values, remove duplicates, keep only complete records.</p>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Sign Up — ENV-04{% endblock %}
+{% block content %}
+<style>
+    .auth-card { max-width: 420px; margin: 50px auto; background: white; padding: 35px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); animation: fadeInUp 0.6s ease-out; }
+    @keyframes fadeInUp { from { opacity:0; transform: translateY(20px); } to { opacity:1; transform: translateY(0); } }
+    .auth-card h2 { text-align: center; color: #2c5f8a; margin-bottom: 25px; }
+    .form-group { margin-bottom: 18px; }
+    .form-group label { display: block; margin-bottom: 6px; font-weight: 500; color: #444; }
+    .form-group input { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 1em; }
+    .btn { width: 100%; padding: 12px; background: #2c5f8a; color: white; border: none; border-radius: 6px; font-size: 1em; cursor: pointer; transition: background 0.3s; }
+    .btn:hover { background: #1d3f5c; }
+    .error-message { color: #dc3545; font-size: 0.9em; margin-top: 5px; }
+</style>
+<div class="auth-card">
+    <h2>🌊 Create Account</h2>
+    <form method="POST">
+        {{ form.hidden_tag() }}
+        <div class="form-group">
+            {{ form.username.label }}{{ form.username(placeholder="Enter username") }}
+            {% for err in form.username.errors %}<p class="error-message">{{ err }}</p>{% endfor %}
+        </div>
+        <div class="form-group">
+            {{ form.email.label }}{{ form.email(placeholder="Enter email") }}
+            {% for err in form.email.errors %}<p class="error-message">{{ err }}</p>{% endfor %}
+        </div>
+        <div class="form-group">
+            {{ form.password.label }}{{ form.password(placeholder="Enter password (min 6 chars)") }}
+            {% for err in form.password.errors %}<p class="error-message">{{ err }}</p>{% endfor %}
+        </div>
+        <div class="form-group">
+            {{ form.confirm_password.label }}{{ form.confirm_password(placeholder="Confirm password") }}
+            {% for err in form.confirm_password.errors %}<p class="error-message">{{ err }}</p>{% endfor %}
+        </div>
+        {{ form.submit(class="btn") }}
+    </form>
+    <p style="text-align:center; margin-top:20px;">Already have an account? <a href="{{ url_for('login') }}" style="color:#2c5f8a;">Sign In</a></p>
+</div>
+{% endblock %}

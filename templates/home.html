@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Home — ENV-04 Water Analysis{% endblock %}
+{% block content %}
+<div style="text-align:center; padding: 50px 20px;">
+    <h1 style="color:#2c5f8a; font-size: 2.5em; margin-bottom: 15px;">pH Buffering Capacity and TDS Analysis</h1>
+    <h3 style="color:#444; margin-bottom: 30px;">Project ENV-04 | Environmental Engineering</h3>
+    <div style="max-width: 800px; margin: 0 auto; background:white; padding:30px; border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,0.1);">
+        <p style="font-size:1.1em; line-height:1.8; color:#333; text-align:left;">
+            <strong>🎯 Research Question:</strong> How does Total Dissolved Solids relate to water pH, and does sulfate concentration act as a natural pH buffer?<br><br>
+            <strong>📂 Dataset:</strong> Water Quality and Potability Dataset (Kaggle)<br>
+            <strong>🔬 Groups:</strong> Low Sulfate vs. High Sulfate Water Samples
+        </p>
+    </div>
+    <div style="margin-top:30px;">
+        {% if not current_user.is_authenticated %}
+        <a href="{{ url_for('register') }}" style="display:inline-block; background:#2c5f8a; color:white; padding:12px 30px; border-radius:6px; text-decoration:none; font-size:1.1em; margin:0 10px;">📝 Create Account</a>
+        <a href="{{ url_for('login') }}" style="display:inline-block; background:#4CAF50; color:white; padding:12px 30px; border-radius:6px; text-decoration:none; font-size:1.1em; margin:0 10px;">🔑 Sign In</a>
+        {% else %}
+        <a href="{{ url_for('dashboard') }}" style="display:inline-block; background:#4CAF50; color:white; padding:12px 30px; border-radius:6px; text-decoration:none; font-size:1.1em;">📊 Go to Dashboard</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
